@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ملخص الطلب - bcodes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="order-details-body">
+
+  <main class="container order-summary-container">
+    <section class="summary-card welcome-card">
+      <div class="summary-logo-box">
+        <div class="summary-brand-icon">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+            <path d="M9 6h9a6 6 0 0 1 0 12H9V6z" fill="#FF6B00"/>
+            <path d="M9 14h10a6 6 0 0 1 0 12H9V14z" fill="#00A3FF"/>
+          </svg>
+        </div>
+      </div>
+
+      <h1 class="summary-greeting">حيّاك، <span dir="ltr">Abdulaziz</span></h1>
+      <div class="summary-subpath">
+        <a href="order.html">bcodes</a>
+        <span>/</span>
+        <span>السلة</span>
+        <span>/</span>
+        <span>ملخص الطلب</span>
+      </div>
+    </section>
+
+    <section class="summary-card">
+      <h2 class="summary-section-title">المنتجات</h2>
+
+      <div class="summary-product-row">
+        <div class="summary-product-info">
+          <div class="summary-product-name" id="detailProductName">25000 فيشه</div>
+          <div class="summary-codes-label">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="4" width="18" height="16" rx="2"/>
+              <line x1="8" y1="9" x2="16" y2="9"/>
+              <line x1="8" y1="13" x2="14" y2="13"/>
+            </svg>
+            <span>الاكواد (1)</span>
+          </div>
+        </div>
+
+        <div class="summary-product-thumb">
+          <img id="detailProductImg" src="images/25000.avif" alt="">
+        </div>
+      </div>
+
+      <div class="summary-code-box">
+        <div class="summary-code-content" dir="ltr">
+          <span class="code-copy-icon" id="copyCodeBtn" title="نسخ الكود">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="9" y="9" width="13" height="13" rx="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+          </span>
+          <span class="code-text" id="detailCodeValue">bcb2amfn</span>
+          <span class="code-divider">|</span>
+          <span class="code-label">الكود</span>
+        </div>
+      </div>
+
+      <div class="summary-total-line">
+        <span>المجموع</span>
+        <strong id="detailTotalValue">١٣ ر.س</strong>
+      </div>
+    </section>
+
+    <section class="summary-card thank-you-card">
+      <h2 class="thank-you-title">شكرا لتسوّقكم عبر متجرنا ☺️</h2>
+
+      <div class="order-meta-line" dir="ltr">
+        <span class="meta-date-text" id="detailDateText">10 مارس 2026</span>
+        <svg class="meta-cal-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="3" y="4" width="18" height="18" rx="2"/>
+          <line x1="16" y1="2" x2="16" y2="6"/>
+          <line x1="8" y1="2" x2="8" y2="6"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+          <polyline points="9 16 11 18 15 14"/>
+        </svg>
+        <span class="meta-order-num" id="detailOrderNumber">#298412105</span>
+        <span class="meta-order-label" dir="rtl">: رقم الطلب</span>
+      </div>
+
+      <p class="thank-you-status">
+        تم استقبال طلبك بنجاح<br>
+        سيتم تجهيز الطلب في أقرب وقت
+      </p>
+    </section>
+
+    <section class="summary-card invoice-card">
+      <h2 class="summary-section-title">إرسال الفاتورة</h2>
+    </section>
+  </main>
+
+  <script>
+    const allowedImages = [
+      'images/25000.avif',
+      'images/1000000.avif',
+      'images/48000.avif',
+      'images/570.avif',
+      'images/250000.avif'
+    ];
+
+    const params = new URLSearchParams(window.location.search);
+
+    const orderNum = params.get('order') || '298412105';
+    const orderDate = params.get('date') || '10 مارس 2026';
+    const productName = params.get('product') || '25000 فيشه';
+    const requestedImg = params.get('img') || 'images/25000.avif';
+    const productImg = allowedImages.includes(requestedImg) ? requestedImg : 'images/25000.avif';
+    const totalPrice = params.get('total') || '١٣ ر.س';
+    const codeVal = params.get('code') || 'bcb2amfn';
+
+    document.getElementById('detailOrderNumber').textContent = '#' + orderNum;
+    document.getElementById('detailDateText').textContent = orderDate;
+    document.getElementById('detailProductName').textContent = productName;
+    document.getElementById('detailProductImg').src = productImg;
+    document.getElementById('detailTotalValue').textContent = totalPrice;
+    document.getElementById('detailCodeValue').textContent = codeVal;
+
+    const copyBtn = document.getElementById('copyCodeBtn');
+    if (copyBtn && navigator.clipboard) {
+      copyBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText(codeVal).catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
