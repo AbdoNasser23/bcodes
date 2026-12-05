@@ -34,7 +34,7 @@
 
       <div class="summary-product-row">
         <div class="summary-product-info">
-          <div class="summary-product-name" id="detailProductName">25000 فيشه</div>
+          <div class="summary-product-name" id="detailProductName">كود 100000 فيشة</div>
           <div class="summary-codes-label">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <rect x="3" y="4" width="18" height="16" rx="2"/>
@@ -46,19 +46,19 @@
         </div>
 
         <div class="summary-product-thumb">
-          <img id="detailProductImg" src="images/25000.avif" alt="">
+          <img id="detailProductImg" src="images/1000000.avif" alt="">
         </div>
       </div>
 
       <div class="summary-code-box">
         <div class="summary-code-content" dir="ltr">
-          <span class="code-copy-icon" id="copyCodeBtn" title="نسخ الكود">
+          <button type="button" class="code-copy-icon" id="copyCodeBtn" title="نسخ الكود" aria-label="نسخ الكود">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <rect x="9" y="9" width="13" height="13" rx="2"/>
               <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
             </svg>
-          </span>
-          <span class="code-text" id="detailCodeValue">bcb2amfn</span>
+          </button>
+          <span class="code-text" id="detailCodeValue">bcb8m5yd</span>
           <span class="code-divider">|</span>
           <span class="code-label">الكود</span>
         </div>
@@ -66,7 +66,7 @@
 
       <div class="summary-total-line">
         <span>المجموع</span>
-        <strong id="detailTotalValue">١٣ ر.س</strong>
+        <strong id="detailTotalValue">٥٠ ر.س</strong>
       </div>
     </section>
 
@@ -74,7 +74,7 @@
       <h2 class="thank-you-title">شكرا لتسوّقكم عبر متجرنا ☺️</h2>
 
       <div class="order-meta-line" dir="ltr">
-        <span class="meta-date-text" id="detailDateText">10 مارس 2026</span>
+        <span class="meta-date-text" id="detailDateText">18 نوفمبر 2026</span>
         <svg class="meta-cal-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
           <rect x="3" y="4" width="18" height="18" rx="2"/>
           <line x1="16" y1="2" x2="16" y2="6"/>
@@ -82,7 +82,7 @@
           <line x1="3" y1="10" x2="21" y2="10"/>
           <polyline points="9 16 11 18 15 14"/>
         </svg>
-        <span class="meta-order-num" id="detailOrderNumber">#298412105</span>
+        <span class="meta-order-num" id="detailOrderNumber">#300148920</span>
         <span class="meta-order-label" dir="rtl">: رقم الطلب</span>
       </div>
 
@@ -108,13 +108,13 @@
 
     const params = new URLSearchParams(window.location.search);
 
-    const orderNum = params.get('order') || '298412105';
-    const orderDate = params.get('date') || '10 مارس 2026';
-    const productName = params.get('product') || '25000 فيشه';
-    const requestedImg = params.get('img') || 'images/25000.avif';
-    const productImg = allowedImages.includes(requestedImg) ? requestedImg : 'images/25000.avif';
-    const totalPrice = params.get('total') || '١٣ ر.س';
-    const codeVal = params.get('code') || 'bcb2amfn';
+    const orderNum = params.get('order') || '300148920';
+    const orderDate = params.get('date') || '18 نوفمبر 2026';
+    const productName = params.get('product') || 'كود 100000 فيشة';
+    const requestedImg = params.get('img') || 'images/1000000.avif';
+    const productImg = allowedImages.includes(requestedImg) ? requestedImg : 'images/1000000.avif';
+    const totalPrice = params.get('total') || '٥٠ ر.س';
+    const codeVal = params.get('code') || 'bcb8m5yd';
 
     document.getElementById('detailOrderNumber').textContent = '#' + orderNum;
     document.getElementById('detailDateText').textContent = orderDate;
@@ -123,10 +123,31 @@
     document.getElementById('detailTotalValue').textContent = totalPrice;
     document.getElementById('detailCodeValue').textContent = codeVal;
 
+    function copyTextFallback(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).catch(() => {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        });
+      }
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+
     const copyBtn = document.getElementById('copyCodeBtn');
-    if (copyBtn && navigator.clipboard) {
+    if (copyBtn) {
       copyBtn.addEventListener('click', () => {
-        navigator.clipboard.writeText(codeVal).catch(() => {});
+        copyTextFallback(codeVal);
+        copyBtn.classList.add('copied');
+        setTimeout(() => copyBtn.classList.remove('copied'), 900);
       });
     }
   </script>

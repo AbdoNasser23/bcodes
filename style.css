@@ -1136,3 +1136,30 @@ body {
     padding: 0 10px;
   }
 }
+
+
+
+.copy-order-btn {
+  background: transparent;
+  border: none;
+  padding: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.copy-order-btn:hover {
+  background-color: #f0f4f5;
+  transform: scale(1.08);
+}
+
+.copy-order-btn.copied svg {
+  stroke: #4f8a92;
+}
+
+.code-copy-icon.copied svg {
+  stroke: #4f8a92;
+}
